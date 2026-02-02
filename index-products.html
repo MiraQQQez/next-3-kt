@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список продуктов - React компоненты</title>
+    <link rel="stylesheet" href="product-styles.css">
+    <!-- Для React и Babel в браузере -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Дочерний компонент Product
+        function Product({ name, cost }) {
+            return (
+                <div className="product">
+                    <h3 className="product-name">{name}</h3>
+                    <p className="product-cost">Цена: {cost} руб.</p>
+                </div>
+            );
+        }
+
+        // Массив продуктов
+        const prods = [
+            {
+                id: 1,
+                name: 'prod1',
+                cost: 100,
+            },
+            {
+                id: 2,
+                name: 'prod2',
+                cost: 200,
+            },
+            {
+                id: 3,
+                name: 'prod3',
+                cost: 300,
+            },
+        ];
+
+        // Главный компонент
+        function ProductList() {
+            return (
+                <div className="product-list-page">
+                    <h1>Список продуктов</h1>
+                    
+                    <div className="products-container">
+                        {/* Выводим продукты в цикле через компонент Product */}
+                        {prods.map((product) => (
+                            <Product 
+                                key={product.id}
+                                name={product.name}
+                                cost={product.cost}
+                            />
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        // Рендеринг
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ProductList />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* Стили для компонента Product и списка продуктов */
+
+.product-list-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.product-list-page h1 {
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e0e0e0;
+}
+
+.product:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.product-name {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.product-cost {
+    margin: 0;
+    color: #2196F3;
+    font-size: 1.1em;
+    font-weight: 500;
+}
